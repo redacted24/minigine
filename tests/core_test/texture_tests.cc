@@ -1,5 +1,6 @@
 #include "stb_image/stb_image.h"
 #include "texture.h"
+#include <SDL3/SDL.h>
 #include <glm/ext/vector_double2.hpp>
 #include <gtest/gtest.h>
 
