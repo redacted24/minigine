@@ -21,7 +21,7 @@ repos:
 
       - id: ctest
         name: Run CTest
-        entry: bash -c "cd build/debug/tests && ctest --output-on-failure"
+        entry: ctest --test-dir build/debug/tests --output-on-failure
         language: system
         pass_filenames: false
         always_run: true
