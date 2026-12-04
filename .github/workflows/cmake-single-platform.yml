@@ -21,6 +21,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        lfs: true
     - name: Cache APT Packages
       uses: awalsh128/cache-apt-pkgs-action@v1.6.3
       with:
