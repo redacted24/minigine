@@ -1,7 +1,12 @@
 cmake_minimum_required(VERSION 3.23)
-cmake_policy(SET CMP0135 NEW)
+cmake_policy(SET CMP0135 NEW) # fix for setting file timestamps on extraction for googletest
 
 project(minigine)
+
+# fix for project using ovstage's bundled libstdc++ instead of system libstdc++.
+# now forces system
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-rpath,/usr/lib")
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 20)
