@@ -2,7 +2,6 @@
 find_package(SDL3 REQUIRED)
 find_package(glm REQUIRED)
 find_package(Freetype REQUIRED)
-find_package(ovphysx REQUIRED)
 
 set(SPDLOG_USE_EXTERNAL_FMT OFF)
 add_subdirectory(spdlog)
@@ -46,6 +45,4 @@ target_link_libraries(thirdparty
         SDL3::SDL3
         spdlog::spdlog
         Freetype::Freetype
-    PRIVATE
-        ovphysx::ovphysx
 )
