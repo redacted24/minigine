@@ -53,7 +53,6 @@ jobs:
         cmake -S . -B build/debug \
           -DCMAKE_BUILD_TYPE=Debug -Wno-deprecated\
           -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-          -Dovphysx_DIR="${GITHUB_WORKSPACE}/thirdparty/ovphysx/lib/cmake/ovphysx" \
           -G Ninja
 
     - name: Run pre-commit
