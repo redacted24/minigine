@@ -9,7 +9,6 @@ target_link_libraries(tests
     PRIVATE
         core
         GTest::gtest_main
-        thirdparty
 )
 
 include(GoogleTest)

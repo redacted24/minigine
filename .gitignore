@@ -11,6 +11,9 @@ out/coverage/*
 cmake-build-*/
 conan-cache/
 
+# physx binaries
+thirdparty/physx/bin/*
+
 # User spesific settings
 CMakeUserPresets.json
 
