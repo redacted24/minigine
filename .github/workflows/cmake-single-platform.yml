@@ -43,18 +43,24 @@ jobs:
         restore-keys: |
           pre-commit-${{ runner.os }}-
 
+    - name: Build PhysX
+      run: |
+        cmake -S thirdparty/physx -B build/physx \
+          -DCMAKE_BUILD_TYPE=checked \
+          -DPX_GENERATE_GPU_PROJECTS=OFF \
+          -DPX_GENERATE_STATIC_LIBRARIES=ON \
+          -DPX_GENERATE_GPU_STATIC_LIBRARIES=OFF \
+          -DPX_BUILDSNIPPETS=OFF \
+          -DPX_BUILDUNITTESTS=OFF \
+          -DPX_OUTPUT_LIB_DIR="${GITHUB_WORKSPACE}/thirdparty/physx" \
+          -DPX_OUTPUT_BIN_DIR="${GITHUB_WORKSPACE}/thirdparty/physx" \
+          -DPX_OUTPUT_DLL_DIR="${GITHUB_WORKSPACE}/thirdparty/physx"
+        cmake --build build/physx --parallel 2 --config checked
+
     - name: Install pre-commit
       run: |
         python3 -m venv .venv
         .venv/bin/pip install pre-commit
-
-    - name: Configure CMake
-      run: |
-        cmake -S . -B build/debug \
-          -DCMAKE_BUILD_TYPE=Debug -Wno-deprecated\
-          -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-          -Dovphysx_DIR="${GITHUB_WORKSPACE}/thirdparty/ovphysx/lib/cmake/ovphysx" \
-          -G Ninja
 
     - name: Run pre-commit
       run: |
